@@ -87,7 +87,3 @@ React 18, TypeScript (strict), Vite, `vite-plugin-pwa`, Tesseract.js (self-hoste
 - **Not Medical Advice:** No match does not mean a medicine is safe. Always consult a doctor or pharmacist before stopping any prescribed medicine.
 - **Camera Requires HTTPS:** Live camera capture requires HTTPS in browsers; Upload, Manual entry, and Demo strips always work as fallbacks.
 
-## AI Usage Disclosure
-
-This project was built with **Google Antigravity** assistance (architecture planning, TypeScript/React implementation, self-hosted OCR integration, CSS design system, and automated Vitest unit tests), under the direction and review of the Zyntrix hackathon team.
-

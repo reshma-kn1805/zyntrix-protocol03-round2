@@ -14,12 +14,12 @@ if (fs.existsSync(workerSrc)) {
   console.warn('Missing worker.min.js at', workerSrc);
 }
 
-// 2. Copy all Tesseract.js core files (wasm + js) so any SIMD/fallback works offline
+// 2. Copy only LSTM Tesseract.js core files (wasm + js) used by Tesseract.js v5
 const coreDir = path.join(root, 'node_modules', 'tesseract.js-core');
 if (fs.existsSync(coreDir)) {
   const coreFiles = fs.readdirSync(coreDir);
   for (const f of coreFiles) {
-    if (f.startsWith('tesseract-core') && (f.endsWith('.js') || f.endsWith('.wasm'))) {
+    if (f.startsWith('tesseract-core') && f.includes('lstm') && (f.endsWith('.js') || f.endsWith('.wasm'))) {
       fs.copyFileSync(path.join(coreDir, f), path.join(outDir, f));
       console.log('Copied core file:', f);
     }

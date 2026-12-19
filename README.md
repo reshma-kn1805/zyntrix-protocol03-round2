@@ -1,7 +1,7 @@
 # BatchGuard — Medicine Batch Quality Alert Monitor
 
 > **Status:** Demo / Sample Data Prototype — **Not an official CDSCO notification.**
-> **Live URL:** Pending deployment (configure Vercel or enable GitHub Pages in repo settings)
+> **Live URL:** https://batchguard-ruddy.vercel.app
 > **Repository:** https://github.com/reshma-kn1805/zyntrix-protocol03-round2
 
 ## What It Does

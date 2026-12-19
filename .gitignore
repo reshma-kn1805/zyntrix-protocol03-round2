@@ -35,3 +35,6 @@ Thumbs.db
 coverage/
 .vitest/
 
+# Vercel local metadata
+.vercel/
+

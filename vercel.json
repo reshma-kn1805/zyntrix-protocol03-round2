@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run copy:tesseract && npm run build",
   "outputDirectory": "dist",
   "headers": [
     {
@@ -18,4 +18,3 @@
     }
   ]
 }
-

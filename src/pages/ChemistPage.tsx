@@ -339,6 +339,32 @@ export const ChemistPage: React.FC = () => {
               </select>
             </label>
           </div>
+
+          <details style={{ marginTop: '0.35rem' }}>
+            <summary style={{ cursor: 'pointer', fontSize: 'var(--text-sm)', fontWeight: 600, color: 'var(--primary)' }}>
+              Preview raw CSV rows (first {Math.min(5, csvState.rawRows.length)} of {csvState.rawRows.length})
+            </summary>
+            <div style={{ overflowX: 'auto', marginTop: '0.5rem' }}>
+              <table className="chemist-preview-table">
+                <thead>
+                  <tr>
+                    {csvState.headers.map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {csvState.rawRows.slice(0, 5).map((row, idx) => (
+                    <tr key={idx}>
+                      {csvState.headers.map((h) => (
+                        <td key={h}>{String(row[h] ?? '')}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
         </section>
       )}
 
@@ -538,6 +564,27 @@ export const ChemistPage: React.FC = () => {
           padding: 0.85rem 0.8rem;
           border-bottom: 1px solid var(--border);
           vertical-align: middle;
+        }
+        .chemist-preview-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: 0.85rem;
+          text-align: left;
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          overflow: hidden;
+        }
+        .chemist-preview-table th,
+        .chemist-preview-table td {
+          padding: 0.45rem 0.65rem;
+          border-bottom: 1px solid var(--border);
+          border-right: 1px solid var(--border);
+          white-space: nowrap;
+        }
+        .chemist-preview-table th {
+          background: var(--surface-subtle);
+          font-weight: 700;
+          color: var(--text-secondary);
         }
         @media (max-width: 767px) {
           .chemist-table thead {

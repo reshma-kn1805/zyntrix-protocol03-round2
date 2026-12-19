@@ -13,7 +13,8 @@ function Draw-StripLabel {
     [string]$BatchNo,
     [string]$MfgDate,
     [string]$ExpDate,
-    [string]$Price
+    [string]$Price,
+    [string]$PackLabel = "10 Tablets"
   )
 
   $w = 960
@@ -73,7 +74,7 @@ function Draw-StripLabel {
   $mutedBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(64, 82, 102))
 
   # Header content
-  $g.DrawString("Rx  IP  10 Tablets", $fontRx, $accentBrush, 78, 76)
+  $g.DrawString("Rx  IP  $PackLabel", $fontRx, $accentBrush, 78, 76)
   $g.DrawString($ProductName, $fontTitle, $darkBrush, 78, 118)
   $g.DrawString($Subtitle, $fontSub, $mutedBrush, 78, 168)
 
@@ -130,7 +131,8 @@ Draw-StripLabel `
   -BatchNo "AMX25009" `
   -MfgDate "01/2025" `
   -ExpDate "12/2027" `
-  -Price "112.00"
+  -Price "112.00" `
+  -PackLabel "10 Capsules"
 
 Draw-StripLabel `
   -FileName "met24088.png" `

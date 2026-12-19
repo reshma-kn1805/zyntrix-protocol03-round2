@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   ScanLine,
@@ -11,6 +11,7 @@ import {
   WifiOff,
   FlaskConical,
   Lock,
+  Home,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { COPY } from '../config/copy';
@@ -39,6 +40,10 @@ export const Layout: React.FC<LayoutProps> = ({
   isOnline,
   unreadNotifications,
 }) => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isChemistRoute = location.pathname.startsWith('/chemist');
+
   return (
     <div className="app-shell">
       <aside className="sidebar" aria-label="Primary navigation">
@@ -100,6 +105,34 @@ export const Layout: React.FC<LayoutProps> = ({
             <span className="snapshot-not-official">{COPY.notOfficialNote}</span>
           </div>
           <div className="snapshot-bar-right">
+            <div
+              role="group"
+              aria-label="Switch workspace mode"
+              className="mode-toggle-pill"
+            >
+              <button
+                type="button"
+                aria-pressed={!isChemistRoute}
+                className={`mode-toggle-btn${!isChemistRoute ? ' active' : ''}`}
+                onClick={() => {
+                  if (isChemistRoute) navigate('/');
+                }}
+              >
+                <Home size={14} aria-hidden="true" />
+                Household
+              </button>
+              <button
+                type="button"
+                aria-pressed={isChemistRoute}
+                className={`mode-toggle-btn${isChemistRoute ? ' active' : ''}`}
+                onClick={() => {
+                  if (!isChemistRoute) navigate('/chemist');
+                }}
+              >
+                <Building2 size={14} aria-hidden="true" />
+                Chemist
+              </button>
+            </div>
             <span className={`badge ${isOnline ? 'badge-online' : 'badge-offline'}`}>
               {isOnline ? <Wifi size={14} aria-hidden="true" /> : <WifiOff size={14} aria-hidden="true" />}
               {isOnline ? 'Online' : 'Offline mode'}

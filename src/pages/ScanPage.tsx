@@ -970,7 +970,7 @@ export const ScanPage: React.FC = () => {
               </div>
             )}
 
-            <div className="row-wrap" style={{ paddingTop: '0.25rem' }}>
+            <div className="row-wrap sticky-mobile-actions" style={{ paddingTop: '0.25rem' }}>
               <button type="submit" className="btn btn-primary btn-lg">
                 <ScanLine size={18} />
                 Check Against Alerts

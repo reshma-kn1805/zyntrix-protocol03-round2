@@ -18,6 +18,7 @@ import { useApp } from '../context/AppContext';
 import { COPY } from '../config/copy';
 import { getExpiryInfo, formatShortDate } from '../lib/dateUtils';
 import { SafetyNote } from '../components/SafetyNote';
+import { CountUp } from '../components/CountUp';
 
 const HeroBlisterSvg: React.FC = () => (
   <svg
@@ -209,7 +210,7 @@ export const DashboardPage: React.FC = () => {
       </section>
 
       {/* Four Quick-Action Cards */}
-      <section aria-label="Quick actions" className="grid-auto-md">
+      <section aria-label="Quick actions" className="grid-auto-md stagger-grid">
         <Link to="/scan" className="card card-hover stack-sm" style={{ borderTop: '3px solid var(--primary)' }}>
           <div className="row-between">
             <span
@@ -304,13 +305,13 @@ export const DashboardPage: React.FC = () => {
       </section>
 
       {/* Statistic Tiles */}
-      <section aria-label="Monitoring summary" className="grid-auto-sm">
+      <section aria-label="Monitoring summary" className="grid-auto-sm stagger-grid">
         <div className="card">
           <div style={{ color: 'var(--muted)', fontSize: 'var(--text-sm)', fontWeight: 600 }}>
             Alerts in dataset
           </div>
           <div style={{ fontSize: '2rem', fontWeight: 800, fontFamily: 'var(--font-display)', marginTop: 4 }}>
-            {dataset.alerts.length}
+            <CountUp value={dataset.alerts.length} />
           </div>
           <div style={{ fontSize: 'var(--text-sm)', color: 'var(--muted)', marginTop: 2 }}>
             {stats.nsqCount} NSQ · {stats.spuriousCount} Spurious
@@ -322,7 +323,7 @@ export const DashboardPage: React.FC = () => {
             Saved in cabinet
           </div>
           <div style={{ fontSize: '2rem', fontWeight: 800, fontFamily: 'var(--font-display)', marginTop: 4 }}>
-            {cabinet.length}
+            <CountUp value={cabinet.length} />
           </div>
           <div style={{ fontSize: 'var(--text-sm)', color: 'var(--muted)', marginTop: 2 }}>
             Stored privately on device
@@ -355,7 +356,7 @@ export const DashboardPage: React.FC = () => {
               marginTop: 4,
             }}
           >
-            {stats.flagged.length}
+            <CountUp value={stats.flagged.length} />
           </div>
           <div style={{ fontSize: 'var(--text-sm)', color: stats.flagged.length > 0 ? 'var(--alert-red-dark)' : 'var(--muted)', marginTop: 2 }}>
             {stats.possible.length} possible match(es)
@@ -367,7 +368,7 @@ export const DashboardPage: React.FC = () => {
             Expiring / expired
           </div>
           <div style={{ fontSize: '2rem', fontWeight: 800, fontFamily: 'var(--font-display)', marginTop: 4 }}>
-            {stats.expiring.length}
+            <CountUp value={stats.expiring.length} />
           </div>
           <div style={{ fontSize: 'var(--text-sm)', color: 'var(--muted)', marginTop: 2 }}>
             Within 90 days or past

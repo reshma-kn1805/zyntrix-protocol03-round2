@@ -62,7 +62,7 @@ All four scenarios run through the real matching engine — nothing is hardcoded
 
 ## Testing Steps
 
-- Unit tests: `npm test` (25 tests covering dataset integrity, normalisation, confusion-pair-only near-matches, all 4 scenarios, label parser, and date validation).
+- Unit tests: `npm test` (32 tests covering dataset integrity, JSON/CSV loader validation, normalisation, confusion-pair-only near-matches, all 4 scenarios, label parser with real OCR output, and date validation).
 - Type check & build: `npm run build` (strict TypeScript, zero errors).
 - Manual checks: verify offline OCR (DevTools Network → Offline), invalid image upload, malformed CSV upload, camera permission denied fallback, and responsive layout from `360px` to `1920px`.
 

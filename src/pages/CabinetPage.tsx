@@ -215,7 +215,7 @@ export const CabinetPage: React.FC = () => {
                 }}
               >
                 <div className="row-between" style={{ alignItems: 'flex-start', flexWrap: 'nowrap' }}>
-                  <div className="row-wrap" style={{ flexWrap: 'nowrap', minWidth: 0 }}>
+                  <div className="row-wrap" style={{ flexWrap: 'nowrap', minWidth: 0, flex: 1 }}>
                     {item.thumbnailDataUrl ? (
                       <img
                         src={item.thumbnailDataUrl}

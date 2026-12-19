@@ -382,6 +382,7 @@ export const ScanPage: React.FC = () => {
                   style={{
                     width: 28,
                     height: 28,
+                    flexShrink: 0,
                     borderRadius: '50%',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -814,6 +815,7 @@ export const ScanPage: React.FC = () => {
                     border: '1px solid var(--border)',
                     fontSize: '0.82rem',
                     whiteSpace: 'pre-wrap',
+                    overflowWrap: 'anywhere',
                     overflowX: 'auto',
                   }}
                 >

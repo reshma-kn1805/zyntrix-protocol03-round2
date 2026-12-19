@@ -270,8 +270,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const ds = targetDataset ?? dataset;
       const nowIso = new Date().toISOString();
       const newlyFlagged: CabinetItem[] = [];
+      const currentCabinet = await loadCabinet();
 
-      const updatedItems = cabinet.map((item) => {
+      const updatedItems = currentCabinet.map((item) => {
         const nextMatch = matchBatchAgainstDataset(item.fields, ds);
         const wasFlagged = item.matchResult.status === 'ALERT_FOUND';
         const isNowFlagged = nextMatch.status === 'ALERT_FOUND';
@@ -360,7 +361,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
       return { newlyFlagged, updatedItems };
     },
-    [cabinet, dataset, pushToast, triggerBrowserNotification]
+    [dataset, pushToast, triggerBrowserNotification]
   );
 
   const applyNewDataset = useCallback(
